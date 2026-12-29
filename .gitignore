@@ -1,0 +1,8 @@
+node_modules/
+*.vsix
+media/three.js
+media/THREE-LICENSE.txt
+.preview-profile/
+check.png
+three.tgz
+package/
