@@ -1,0 +1,13 @@
+body{margin:0;background:#030203;color:#e9e3da;overflow:hidden}
+main,canvas{position:absolute;inset:0;width:100%;height:100%}
+main{touch-action:none;cursor:grab;user-select:none}
+main:active{cursor:grabbing}
+body:has(nav) main{height:calc(100% - 64px)}
+nav{position:fixed;bottom:14px;display:flex;justify-content:center;gap:5px;flex-wrap:wrap;width:100%}
+button,select{font:13px system-ui;color:#e2ddd6;background:#141313;border:1px solid #373433;border-radius:7px;cursor:pointer;padding:7px 11px}
+button:hover,select:hover{background:#292525}
+@media(max-width:640px){body:has(nav) main{height:calc(100% - 103px)}}
+
+@media(max-width:285px){body:has(nav) main{height:calc(100% - 145px)}}
+
+@media(min-width:286px) and (max-width:640px){nav{max-width:365px;left:50%;transform:translateX(-50%)}}
