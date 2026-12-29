@@ -1,0 +1,118 @@
+{
+  "name": "bloom",
+  "publisher": "Haripriya24071",
+  "displayName": "Bloom",
+  "description": "A living flower for your Explorer.",
+  "version": "0.8.0",
+  "repository": "https://github.com/Haripriya24071/Bloom.git",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "test": "node test.js && node build.js && node scene.test.js",
+    "package": "npm run build && vsce package --allow-missing-repository --skip-license --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "3.6.2",
+    "three": "0.170.0"
+  },
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "bloom.garden",
+          "name": "Bloom",
+          "initialSize": 235
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "bloom.start",
+        "category": "Bloom",
+        "title": "Start Agent Work"
+      },
+      {
+        "command": "bloom.finish",
+        "category": "Bloom",
+        "title": "Finish Agent Work"
+      },
+      {
+        "command": "bloom.cancel",
+        "category": "Bloom",
+        "title": "Cancel Agent Work"
+      },
+      {
+        "command": "bloom.celebrate",
+        "category": "Bloom",
+        "title": "Preview Bloom"
+      },
+      {
+        "command": "bloom.settings",
+        "category": "Bloom",
+        "title": "Customize Garden",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "bloom.generate",
+        "category": "Bloom",
+        "title": "Agent Generating Code"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "bloom.settings",
+          "when": "view == bloom.garden",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Bloom",
+      "properties": {
+        "bloom.flower": {
+          "type": "string",
+          "enum": [
+            "Red spider lily",
+            "Ivory lily",
+            "Pink lotus",
+            "Velvet rose",
+            "Golden sunflower",
+            "California poppy",
+            "Snowdrop",
+            "Amethyst dahlia",
+            "Coral peony",
+            "Blue anemone",
+            "Blush tulip",
+            "Wild daisy",
+            "Evening star"
+          ],
+          "default": "Red spider lily",
+          "enumItemLabels": [
+            "Red spider lily",
+            "Lilies",
+            "Pink lotus",
+            "Velvet rose",
+            "Golden sunflower",
+            "California poppy",
+            "Snowdrop",
+            "Amethyst dahlia",
+            "Coral peony",
+            "Blue anemone",
+            "Blush tulip",
+            "Wild daisy",
+            "Evening star"
+          ],
+          "description": "Each theme combines six related flower forms. Lilies uses the existing Ivory lily setting."
+        }
+      }
+    }
+  }
+}
