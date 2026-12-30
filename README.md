@@ -1,4 +1,4 @@
-﻿# Bloom
+﻿# Bloom : Vs code/Antigravity extenstion . 
 
 A collapsible Explorer view with six independently animated flower heads and buds in a single selected theme. The 13 choices range from red spider lilies to snowdrops. The scene runs locally with Three.js and requires WebGL 2.
 
